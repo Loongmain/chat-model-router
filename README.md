@@ -7,6 +7,7 @@
 本项目的版本由父项目 `model-router-starter` 管理：
 Spring Boot 4.2.0、AgentScope 2.0.5，以及 `chat-model-router` 自身的发版版本。
 父项目和本项目是两个独立项目，父项目不是本项目的聚合工程。
+Java 包名为 `io.github.waein.modelrouter.chat`。
 
 ## 依赖
 
@@ -14,9 +15,9 @@ Spring Boot 4.2.0、AgentScope 2.0.5，以及 `chat-model-router` 自身的发�
 <dependencyManagement>
     <dependencies>
         <dependency>
-            <groupId>com.wooloong</groupId>
+            <groupId>io.github.waein</groupId>
             <artifactId>model-router-starter</artifactId>
-            <version>1.0.0-SNAPSHOT</version>
+            <version>0.1.0</version>
             <type>pom</type>
             <scope>import</scope>
         </dependency>
@@ -24,7 +25,7 @@ Spring Boot 4.2.0、AgentScope 2.0.5，以及 `chat-model-router` 自身的发�
 </dependencyManagement>
 
 <dependency>
-    <groupId>com.wooloong</groupId>
+    <groupId>io.github.waein</groupId>
     <artifactId>chat-model-router</artifactId>
 </dependency>
 ```
@@ -227,14 +228,15 @@ router.defaultModelKeyOf("deepseek");
 
 ## 开发与构建
 
-要求 JDK 21。本项目依赖父 POM：
+要求 JDK 21。本项目依赖父 POM；父 POM 已配置 GPG 签名和 Maven Central 发布插件，
+因此本地不发布时使用 `-Dgpg.skip=true` 跳过签名：
 
 ```bash
 # 1. 先安装父 POM 到本地仓库
-mvn -f ../model-router-starter/pom.xml clean install
+mvn -f ../model-router-starter/pom.xml clean install -Dgpg.skip=true
 
 # 2. 构建并测试当前 Starter
-mvn -f pom.xml clean verify
+mvn -f pom.xml clean verify -Dgpg.skip=true
 ```
 
 如果父项目和本项目不在同一父目录，先 `deploy` 父 POM，并将本项目 POM 的
@@ -242,6 +244,28 @@ mvn -f pom.xml clean verify
 
 ## 发布
 
-本项目版本独立于父项目版本。发布时：先修改本项目 `<version>`，同步修改父 POM 的
-`chat-model-router.version`；如果是新父版本，还要同步修改本项目 `<parent><version>`。
-完整步骤见父项目 README。
+本项目已配置 source/javadoc 生成和 Maven Central 发布：
+
+- `maven-source-plugin` 生成 `-sources.jar`；
+- `maven-javadoc-plugin` 生成 `-javadoc.jar`；
+- `maven-gpg-plugin` 在 `verify` 阶段签名；
+- `central-publishing-maven-plugin` 自动发布并等待发布完成。
+
+前提是父项目 `model-router-starter:0.1.0` 已经发布到 Maven Central。发布顺序：
+
+1. 在 IDEA 打开父项目，Maven 工具窗口执行 `clean` → `deploy`，等待完成；
+2. 在 IDEA 打开本项目，Maven 工具窗口执行 `clean` → `deploy`。
+
+也可以使用命令行：
+
+```bash
+mvn -f ../model-router-starter/pom.xml clean deploy
+mvn -f pom.xml clean deploy
+```
+
+`deploy` 需要本机 GPG 私钥可用，并且 IDEA 使用的 `settings.xml` 中包含 server id 为
+`central` 的 Portal User Token。完整的环境准备步骤见父项目 README。
+
+## License
+
+本项目使用 [Apache License, Version 2.0](LICENSE)。

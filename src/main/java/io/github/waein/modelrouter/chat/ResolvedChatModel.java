@@ -1,6 +1,6 @@
-package com.wooloong.modelrouter.chat;
+package io.github.waein.modelrouter.chat;
 
-import com.wooloong.modelrouter.chat.config.ChatModelRouterProperties.ComponentConfig;
+import io.github.waein.modelrouter.chat.config.ChatModelRouterProperties.ComponentConfig;
 
 import java.util.List;
 import java.util.Map;

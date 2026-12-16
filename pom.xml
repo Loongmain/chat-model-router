@@ -5,18 +5,41 @@
     <modelVersion>4.0.0</modelVersion>
 
     <parent>
-        <groupId>com.wooloong</groupId>
+        <groupId>io.github.waein</groupId>
         <artifactId>model-router-starter</artifactId>
-        <version>1.0.0-SNAPSHOT</version>
+        <version>0.1.0</version>
         <relativePath>../model-router-starter/pom.xml</relativePath>
     </parent>
 
     <artifactId>chat-model-router</artifactId>
-    <version>1.0.0-SNAPSHOT</version>
+    <version>0.1.0</version>
     <packaging>jar</packaging>
 
     <name>chat-model-router</name>
     <description>Configuration-driven multi-provider AgentScope chat model starter</description>
+    <url>https://github.com/Waein/chat-model-router</url>
+
+    <licenses>
+        <license>
+            <name>Apache License, Version 2.0</name>
+            <url>https://www.apache.org/licenses/LICENSE-2.0.txt</url>
+            <distribution>repo</distribution>
+        </license>
+    </licenses>
+
+    <developers>
+        <developer>
+            <id>waein</id>
+            <name>waein</name>
+            <email>loongseek@gmail.com</email>
+        </developer>
+    </developers>
+
+    <scm>
+        <connection>scm:git:https://github.com/Waein/chat-model-router.git</connection>
+        <developerConnection>scm:git:ssh://git@github.com/Waein/chat-model-router.git</developerConnection>
+        <url>https://github.com/Waein/chat-model-router</url>
+    </scm>
 
     <dependencies>
         <dependency>
@@ -80,4 +103,34 @@
             <scope>test</scope>
         </dependency>
     </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-source-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <id>attach-sources</id>
+                        <goals>
+                            <goal>jar-no-fork</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-javadoc-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <id>attach-javadocs</id>
+                        <goals>
+                            <goal>jar</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
 </project>

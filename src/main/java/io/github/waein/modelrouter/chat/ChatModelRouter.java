@@ -1,4 +1,4 @@
-package com.wooloong.modelrouter.chat;
+package io.github.waein.modelrouter.chat;
 
 import io.agentscope.core.model.Model;
 

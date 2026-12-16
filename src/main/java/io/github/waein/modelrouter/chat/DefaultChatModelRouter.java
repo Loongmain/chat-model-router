@@ -1,9 +1,9 @@
-package com.wooloong.modelrouter.chat;
+package io.github.waein.modelrouter.chat;
 
-import com.wooloong.modelrouter.chat.config.ChatModelRouterProperties;
-import com.wooloong.modelrouter.chat.config.ChatModelRouterProperties.ComponentConfig;
-import com.wooloong.modelrouter.chat.config.ChatModelRouterProperties.ModelConfig;
-import com.wooloong.modelrouter.chat.config.ChatModelRouterProperties.ProviderConfig;
+import io.github.waein.modelrouter.chat.config.ChatModelRouterProperties;
+import io.github.waein.modelrouter.chat.config.ChatModelRouterProperties.ComponentConfig;
+import io.github.waein.modelrouter.chat.config.ChatModelRouterProperties.ModelConfig;
+import io.github.waein.modelrouter.chat.config.ChatModelRouterProperties.ProviderConfig;
 import io.agentscope.core.model.Model;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;

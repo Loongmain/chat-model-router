@@ -1,4 +1,4 @@
-package com.wooloong.modelrouter.chat;
+package io.github.waein.modelrouter.chat;
 
 import java.util.ArrayList;
 import java.util.Collection;
