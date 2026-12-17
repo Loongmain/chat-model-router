@@ -17,7 +17,7 @@
 
     <name>chat-model-router</name>
     <description>Configuration-driven multi-provider AgentScope chat model starter</description>
-    <url>https://github.com/Waein/chat-model-router</url>
+    <url>https://github.com/loongmen/chat-model-router</url>
 
     <licenses>
         <license>
@@ -29,16 +29,16 @@
 
     <developers>
         <developer>
-            <id>waein</id>
-            <name>waein</name>
+            <id>loongmen</id>
+            <name>loongmen</name>
             <email>loongseek@gmail.com</email>
         </developer>
     </developers>
 
     <scm>
-        <connection>scm:git:https://github.com/Waein/chat-model-router.git</connection>
-        <developerConnection>scm:git:ssh://git@github.com/Waein/chat-model-router.git</developerConnection>
-        <url>https://github.com/Waein/chat-model-router</url>
+        <connection>scm:git:https://github.com/loongmen/chat-model-router.git</connection>
+        <developerConnection>scm:git:ssh://git@github.com/loongmen/chat-model-router.git</developerConnection>
+        <url>https://github.com/loongmen/chat-model-router</url>
     </scm>
 
     <dependencies>
