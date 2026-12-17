@@ -5,7 +5,7 @@
     <modelVersion>4.0.0</modelVersion>
 
     <parent>
-        <groupId>io.github.waein</groupId>
+        <groupId>io.github.loongmen</groupId>
         <artifactId>model-router-starter</artifactId>
         <version>0.1.0</version>
         <relativePath>../model-router-starter/pom.xml</relativePath>

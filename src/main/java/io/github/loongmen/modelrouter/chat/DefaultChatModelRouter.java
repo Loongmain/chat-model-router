@@ -1,9 +1,9 @@
-package io.github.waein.modelrouter.chat;
+package io.github.loongmen.modelrouter.chat;
 
-import io.github.waein.modelrouter.chat.config.ChatModelRouterProperties;
-import io.github.waein.modelrouter.chat.config.ChatModelRouterProperties.ComponentConfig;
-import io.github.waein.modelrouter.chat.config.ChatModelRouterProperties.ModelConfig;
-import io.github.waein.modelrouter.chat.config.ChatModelRouterProperties.ProviderConfig;
+import io.github.loongmen.modelrouter.chat.config.ChatModelRouterProperties;
+import io.github.loongmen.modelrouter.chat.config.ChatModelRouterProperties.ComponentConfig;
+import io.github.loongmen.modelrouter.chat.config.ChatModelRouterProperties.ModelConfig;
+import io.github.loongmen.modelrouter.chat.config.ChatModelRouterProperties.ProviderConfig;
 import io.agentscope.core.model.Model;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;

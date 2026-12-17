@@ -7,7 +7,7 @@
 本项目的版本由父项目 `model-router-starter` 管理：
 Spring Boot 4.2.0、AgentScope 2.0.5，以及 `chat-model-router` 自身的发版版本。
 父项目和本项目是两个独立项目，父项目不是本项目的聚合工程。
-Java 包名为 `io.github.waein.modelrouter.chat`。
+Java 包名为 `io.github.loongmen.modelrouter.chat`。
 
 ## 依赖
 
@@ -15,7 +15,7 @@ Java 包名为 `io.github.waein.modelrouter.chat`。
 <dependencyManagement>
     <dependencies>
         <dependency>
-            <groupId>io.github.waein</groupId>
+            <groupId>io.github.loongmen</groupId>
             <artifactId>model-router-starter</artifactId>
             <version>0.1.0</version>
             <type>pom</type>
@@ -25,7 +25,7 @@ Java 包名为 `io.github.waein.modelrouter.chat`。
 </dependencyManagement>
 
 <dependency>
-    <groupId>io.github.waein</groupId>
+    <groupId>io.github.loongmen</groupId>
     <artifactId>chat-model-router</artifactId>
 </dependency>
 ```

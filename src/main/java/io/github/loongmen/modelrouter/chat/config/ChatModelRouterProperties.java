@@ -1,4 +1,4 @@
-package io.github.waein.modelrouter.chat.config;
+package io.github.loongmen.modelrouter.chat.config;
 
 import org.springframework.boot.context.properties.ConfigurationProperties;
 

@@ -1,6 +1,6 @@
-package io.github.waein.modelrouter.chat;
+package io.github.loongmen.modelrouter.chat;
 
-import io.github.waein.modelrouter.chat.config.ChatModelRouterProperties.ComponentConfig;
+import io.github.loongmen.modelrouter.chat.config.ChatModelRouterProperties.ComponentConfig;
 import org.springframework.beans.BeanUtils;
 import org.springframework.boot.context.properties.bind.BindResult;
 import org.springframework.boot.context.properties.bind.Bindable;
