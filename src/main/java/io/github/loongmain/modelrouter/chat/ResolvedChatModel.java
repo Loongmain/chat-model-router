@@ -1,6 +1,6 @@
-package io.github.loongmen.modelrouter.chat;
+package io.github.loongmain.modelrouter.chat;
 
-import io.github.loongmen.modelrouter.chat.config.ChatModelRouterProperties.ComponentConfig;
+import io.github.loongmain.modelrouter.chat.config.ChatModelRouterProperties.ComponentConfig;
 
 import java.util.List;
 import java.util.Map;

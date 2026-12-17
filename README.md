@@ -7,17 +7,32 @@
 本项目的版本由父项目 `model-router-starter` 管理：
 Spring Boot 4.2.0、AgentScope 2.0.5，以及 `chat-model-router` 自身的发版版本。
 父项目和本项目是两个独立项目，父项目不是本项目的聚合工程。
-Java 包名为 `io.github.loongmen.modelrouter.chat`。
+Java 包名为 `io.github.loongmain.modelrouter.chat`。
+当前版本为 `0.1.0-SNAPSHOT`，先发布到 Central Portal snapshot 仓库验证，通过后再发布 `0.1.0`。
 
 ## 依赖
 
 ```xml
+<repositories>
+    <repository>
+        <id>central-portal-snapshots</id>
+        <name>Central Portal Snapshots</name>
+        <url>https://central.sonatype.com/repository/maven-snapshots/</url>
+        <releases>
+            <enabled>false</enabled>
+        </releases>
+        <snapshots>
+            <enabled>true</enabled>
+        </snapshots>
+    </repository>
+</repositories>
+
 <dependencyManagement>
     <dependencies>
         <dependency>
-            <groupId>io.github.loongmen</groupId>
+            <groupId>io.github.loongmain</groupId>
             <artifactId>model-router-starter</artifactId>
-            <version>0.1.0</version>
+            <version>0.1.0-SNAPSHOT</version>
             <type>pom</type>
             <scope>import</scope>
         </dependency>
@@ -25,13 +40,14 @@ Java 包名为 `io.github.loongmen.modelrouter.chat`。
 </dependencyManagement>
 
 <dependency>
-    <groupId>io.github.loongmen</groupId>
+    <groupId>io.github.loongmain</groupId>
     <artifactId>chat-model-router</artifactId>
 </dependency>
 ```
 
 也可以直接写 `chat-model-router` 的版本，或在本项目开发时作为 Maven parent 继承父 POM。
 引入依赖后 Spring Boot 自动配置生效，不需要额外的 `@Enable*` 注解。
+`0.1.0-SNAPSHOT` 必须配置上面的 snapshot 仓库才能解析；正式发布后去掉该仓库并将版本改为 `0.1.0`。
 
 Starter 自带以下 AgentScope Provider 扩展：
 
@@ -251,7 +267,7 @@ mvn -f pom.xml clean verify -Dgpg.skip=true
 - `maven-gpg-plugin` 在 `verify` 阶段签名；
 - `central-publishing-maven-plugin` 自动发布并等待发布完成。
 
-前提是父项目 `model-router-starter:0.1.0` 已经发布到 Maven Central。发布顺序：
+前提是父项目 `model-router-starter` 的对应版本已经发布到 Maven Central 或 Central snapshot。发布顺序：
 
 1. 在 IDEA 打开父项目，Maven 工具窗口执行 `clean` → `deploy`，等待完成；
 2. 在 IDEA 打开本项目，Maven 工具窗口执行 `clean` → `deploy`。

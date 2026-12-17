@@ -1,6 +1,6 @@
-package io.github.loongmen.modelrouter.chat;
+package io.github.loongmain.modelrouter.chat;
 
-import io.github.loongmen.modelrouter.chat.config.ChatModelRouterProperties;
+import io.github.loongmain.modelrouter.chat.config.ChatModelRouterProperties;
 import io.agentscope.core.model.GenerateOptions;
 import io.agentscope.core.model.Model;
 import io.agentscope.core.model.ModelCreationContext;
@@ -52,7 +52,7 @@ class ChatModelRouterIntegrationTest {
                         "model-router.chat.providers.relay.components[0].properties.temperature=0.2",
                         "model-router.chat.providers.relay.components[0].properties.maxTokens=1024",
                         "model-router.chat.providers.relay.components[1].type="
-                                + "io.github.loongmen.modelrouter.chat.TestComponent",
+                                + "io.github.loongmain.modelrouter.chat.TestComponent",
                         "model-router.chat.providers.relay.components[1].bean=testComponent",
                         "model-router.chat.providers.relay.components[2].type="
                                 + "io.agentscope.core.model.transport.ProxyConfig",

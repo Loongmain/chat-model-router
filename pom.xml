@@ -5,19 +5,19 @@
     <modelVersion>4.0.0</modelVersion>
 
     <parent>
-        <groupId>io.github.loongmen</groupId>
+        <groupId>io.github.loongmain</groupId>
         <artifactId>model-router-starter</artifactId>
-        <version>0.1.0</version>
+        <version>0.1.0-SNAPSHOT</version>
         <relativePath>../model-router-starter/pom.xml</relativePath>
     </parent>
 
     <artifactId>chat-model-router</artifactId>
-    <version>0.1.0</version>
+    <version>0.1.0-SNAPSHOT</version>
     <packaging>jar</packaging>
 
     <name>chat-model-router</name>
     <description>Configuration-driven multi-provider AgentScope chat model starter</description>
-    <url>https://github.com/loongmen/chat-model-router</url>
+    <url>https://github.com/loongmain/chat-model-router</url>
 
     <licenses>
         <license>
@@ -29,16 +29,16 @@
 
     <developers>
         <developer>
-            <id>loongmen</id>
-            <name>loongmen</name>
+            <id>loongmain</id>
+            <name>loongmain</name>
             <email>loongseek@gmail.com</email>
         </developer>
     </developers>
 
     <scm>
-        <connection>scm:git:https://github.com/loongmen/chat-model-router.git</connection>
-        <developerConnection>scm:git:ssh://git@github.com/loongmen/chat-model-router.git</developerConnection>
-        <url>https://github.com/loongmen/chat-model-router</url>
+        <connection>scm:git:https://github.com/loongmain/chat-model-router.git</connection>
+        <developerConnection>scm:git:ssh://git@github.com/loongmain/chat-model-router.git</developerConnection>
+        <url>https://github.com/loongmain/chat-model-router</url>
     </scm>
 
     <dependencies>
