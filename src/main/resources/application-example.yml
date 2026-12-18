@@ -7,57 +7,58 @@
 # 4) 温度、maxTokens 等生成参数放在 GenerateOptions 组件中（见 components）；
 # 5) protocol 指定 AgentScope Provider，OpenAI 兼容中转厂商配 protocol: openai。
 # ============================================================================
-model-router:
-  chat:
-    default-provider: deepseek
+loongmain:
+  model-router:
+    chat:
+      default-provider: deepseek
 
-    providers:
-      deepseek:
-        protocol: deepseek
-        api-key: ${DEEPSEEK_API_KEY}
-        base-url: https://api.deepseek.com
-        default-model: chat
-        endpoint-path: /chat/completions
-        options:
-          contextWindowSize: 65536
-        components:
-          - type: io.agentscope.core.model.GenerateOptions
-            properties:
-              temperature: 0.7
-              maxTokens: 4096
-        models:
-          chat:
-            model-name: deepseek-chat
+      providers:
+        deepseek:
+          protocol: deepseek
+          api-key: ${DEEPSEEK_API_KEY}
+          base-url: https://api.deepseek.com
+          default-model: chat
+          endpoint-path: /chat/completions
+          options:
+            contextWindowSize: 65536
+          components:
+            - type: io.agentscope.core.model.GenerateOptions
+              properties:
+                temperature: 0.7
+                maxTokens: 4096
+          models:
+            chat:
+              model-name: deepseek-chat
 
-          reasoner:
-            model-name: deepseek-reasoner
-            enable-thinking: true
-            options:
-              contextWindowSize: 131072
-            components:
-              - type: io.agentscope.core.model.GenerateOptions
-                properties:
-                  temperature: 0.3
-                  reasoningEffort: high
+            reasoner:
+              model-name: deepseek-reasoner
+              enable-thinking: true
+              options:
+                contextWindowSize: 131072
+              components:
+                - type: io.agentscope.core.model.GenerateOptions
+                  properties:
+                    temperature: 0.3
+                    reasoningEffort: high
 
-      relay:
-        # 任意 OpenAI 兼容中转厂商：使用 openai 协议，但 base-url / api-key 用中转厂商自己的。
-        protocol: openai
-        api-key: ${RELAY_API_KEY}
-        base-url: https://relay.example.com/v1
-        default-model: smart
-        models:
-          fast:
-            model-name: openai/gpt-4o-mini
-            endpoint-path: /chat/completions
-          smart:
-            model-name: openai/gpt-4o
-            endpoint-path: /chat/completions
+        relay:
+          # 任意 OpenAI 兼容中转厂商：使用 openai 协议，但 base-url / api-key 用中转厂商自己的。
+          protocol: openai
+          api-key: ${RELAY_API_KEY}
+          base-url: https://relay.example.com/v1
+          default-model: smart
+          models:
+            fast:
+              model-name: openai/gpt-4o-mini
+              endpoint-path: /chat/completions
+            smart:
+              model-name: openai/gpt-4o
+              endpoint-path: /chat/completions
 
-      local:
-        protocol: ollama
-        base-url: http://localhost:11434
-        default-model: qwen
-        models:
-          qwen:
-            model-name: qwen3:8b
+        local:
+          protocol: ollama
+          base-url: http://localhost:11434
+          default-model: qwen
+          models:
+            qwen:
+              model-name: qwen3:8b

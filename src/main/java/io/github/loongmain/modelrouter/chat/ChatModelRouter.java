@@ -9,7 +9,7 @@ import java.util.Set;
  *
  * <p>业务代码只依赖本接口，按「厂商 key + 模型别名」取得 AgentScope 的 {@link Model}。
  * 厂商、协议、Base URL、API Key、端点、预置参数和预置组件全部来自
- * {@code model-router.chat.*} 配置，切换模型无需改业务代码。
+ * {@code loongmain.model-router.chat.*} 配置，切换模型无需改业务代码。
  */
 public interface ChatModelRouter {
 

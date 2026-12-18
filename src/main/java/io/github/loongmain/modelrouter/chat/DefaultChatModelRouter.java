@@ -40,7 +40,7 @@ class DefaultChatModelRouter implements ChatModelRouter {
         String configuredDefault = trimToNull(properties.getDefaultProvider());
         if (configuredDefault != null) {
             if (!properties.getProviders().containsKey(configuredDefault)) {
-                throw new IllegalArgumentException("model-router.chat.default-provider 指向不存在的厂商: "
+                throw new IllegalArgumentException("loongmain.model-router.chat.default-provider 指向不存在的厂商: "
                         + configuredDefault + "，可选厂商: " + properties.getProviders().keySet());
             }
             this.activeProvider.set(configuredDefault);
@@ -55,7 +55,7 @@ class DefaultChatModelRouter implements ChatModelRouter {
     public Model getModel() {
         String provider = activeProvider.get();
         if (provider == null) {
-            throw new IllegalStateException("没有配置任何 Chat 厂商，请检查 model-router.chat.providers");
+            throw new IllegalStateException("没有配置任何 Chat 厂商，请检查 loongmain.model-router.chat.providers");
         }
         return getModel(provider);
     }

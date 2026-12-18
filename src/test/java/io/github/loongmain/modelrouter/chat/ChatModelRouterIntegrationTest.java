@@ -38,43 +38,43 @@ class ChatModelRouterIntegrationTest {
     void bindsConfigurationAndAppliesInheritanceAndOverrides() {
         contextRunner
                 .withPropertyValues(
-                        "model-router.chat.default-provider=relay",
-                        "model-router.chat.providers.relay.protocol=recording",
-                        "model-router.chat.providers.relay.api-key=relay-key",
-                        "model-router.chat.providers.relay.base-url=https://relay.example.test/v1",
-                        "model-router.chat.providers.relay.endpoint-path=/provider/chat",
-                        "model-router.chat.providers.relay.stream=true",
-                        "model-router.chat.providers.relay.enable-thinking=true",
-                        "model-router.chat.providers.relay.options.contextWindowSize=128000",
-                        "model-router.chat.providers.relay.options.shared=provider",
-                        "model-router.chat.providers.relay.components[0].type="
+                        "loongmain.model-router.chat.default-provider=relay",
+                        "loongmain.model-router.chat.providers.relay.protocol=recording",
+                        "loongmain.model-router.chat.providers.relay.api-key=relay-key",
+                        "loongmain.model-router.chat.providers.relay.base-url=https://relay.example.test/v1",
+                        "loongmain.model-router.chat.providers.relay.endpoint-path=/provider/chat",
+                        "loongmain.model-router.chat.providers.relay.stream=true",
+                        "loongmain.model-router.chat.providers.relay.enable-thinking=true",
+                        "loongmain.model-router.chat.providers.relay.options.contextWindowSize=128000",
+                        "loongmain.model-router.chat.providers.relay.options.shared=provider",
+                        "loongmain.model-router.chat.providers.relay.components[0].type="
                                 + "io.agentscope.core.model.GenerateOptions",
-                        "model-router.chat.providers.relay.components[0].properties.temperature=0.2",
-                        "model-router.chat.providers.relay.components[0].properties.maxTokens=1024",
-                        "model-router.chat.providers.relay.components[1].type="
+                        "loongmain.model-router.chat.providers.relay.components[0].properties.temperature=0.2",
+                        "loongmain.model-router.chat.providers.relay.components[0].properties.maxTokens=1024",
+                        "loongmain.model-router.chat.providers.relay.components[1].type="
                                 + "io.github.loongmain.modelrouter.chat.TestComponent",
-                        "model-router.chat.providers.relay.components[1].bean=testComponent",
-                        "model-router.chat.providers.relay.components[2].type="
+                        "loongmain.model-router.chat.providers.relay.components[1].bean=testComponent",
+                        "loongmain.model-router.chat.providers.relay.components[2].type="
                                 + "io.agentscope.core.model.transport.ProxyConfig",
-                        "model-router.chat.providers.relay.components[2].properties.type=HTTP",
-                        "model-router.chat.providers.relay.components[2].properties.host=proxy.example.test",
-                        "model-router.chat.providers.relay.components[2].properties.port=8080",
-                        "model-router.chat.providers.relay.default-model=chat",
-                        "model-router.chat.providers.relay.models.chat.model-name=relay-chat",
-                        "model-router.chat.providers.relay.models.chat.endpoint-path=/model/chat",
-                        "model-router.chat.providers.relay.models.chat.stream=false",
-                        "model-router.chat.providers.relay.models.chat.options.shared=model",
-                        "model-router.chat.providers.relay.models.chat.options.nativeStructuredOutput=false",
-                        "model-router.chat.providers.relay.models.chat.components[0].type="
+                        "loongmain.model-router.chat.providers.relay.components[2].properties.type=HTTP",
+                        "loongmain.model-router.chat.providers.relay.components[2].properties.host=proxy.example.test",
+                        "loongmain.model-router.chat.providers.relay.components[2].properties.port=8080",
+                        "loongmain.model-router.chat.providers.relay.default-model=chat",
+                        "loongmain.model-router.chat.providers.relay.models.chat.model-name=relay-chat",
+                        "loongmain.model-router.chat.providers.relay.models.chat.endpoint-path=/model/chat",
+                        "loongmain.model-router.chat.providers.relay.models.chat.stream=false",
+                        "loongmain.model-router.chat.providers.relay.models.chat.options.shared=model",
+                        "loongmain.model-router.chat.providers.relay.models.chat.options.nativeStructuredOutput=false",
+                        "loongmain.model-router.chat.providers.relay.models.chat.components[0].type="
                                 + "io.agentscope.core.model.GenerateOptions",
-                        "model-router.chat.providers.relay.models.chat.components[0].properties.temperature=0.7",
-                        "model-router.chat.providers.relay.models.chat.components[0].properties.maxTokens=2048",
-                        "model-router.chat.providers.relay.models.chat.components[0]"
+                        "loongmain.model-router.chat.providers.relay.models.chat.components[0].properties.temperature=0.7",
+                        "loongmain.model-router.chat.providers.relay.models.chat.components[0].properties.maxTokens=2048",
+                        "loongmain.model-router.chat.providers.relay.models.chat.components[0]"
                                 + ".properties.reasoningEffort=high",
-                        "model-router.chat.providers.backup.protocol=recording",
-                        "model-router.chat.providers.backup.api-key=backup-key",
-                        "model-router.chat.providers.backup.default-model=fast",
-                        "model-router.chat.providers.backup.models.fast.model-name=backup-fast")
+                        "loongmain.model-router.chat.providers.backup.protocol=recording",
+                        "loongmain.model-router.chat.providers.backup.api-key=backup-key",
+                        "loongmain.model-router.chat.providers.backup.default-model=fast",
+                        "loongmain.model-router.chat.providers.backup.models.fast.model-name=backup-fast")
                 .run(context -> {
                     assertNull(context.getStartupFailure());
                     ChatModelRouter router = context.getBean(ChatModelRouter.class);
@@ -130,15 +130,15 @@ class ChatModelRouterIntegrationTest {
     void createsModelsThroughRealAgentScopeProviderExtensions() {
         contextRunner
                 .withPropertyValues(
-                        "model-router.chat.default-provider=deepseek",
-                        "model-router.chat.providers.deepseek.protocol=deepseek",
-                        "model-router.chat.providers.deepseek.api-key=test-key",
-                        "model-router.chat.providers.deepseek.default-model=chat",
-                        "model-router.chat.providers.deepseek.models.chat.model-name=deepseek-chat",
-                        "model-router.chat.providers.openai.protocol=openai",
-                        "model-router.chat.providers.openai.api-key=test-key",
-                        "model-router.chat.providers.openai.base-url=https://api.openai.test/v1",
-                        "model-router.chat.providers.openai.models.smart.model-name=gpt-4o")
+                        "loongmain.model-router.chat.default-provider=deepseek",
+                        "loongmain.model-router.chat.providers.deepseek.protocol=deepseek",
+                        "loongmain.model-router.chat.providers.deepseek.api-key=test-key",
+                        "loongmain.model-router.chat.providers.deepseek.default-model=chat",
+                        "loongmain.model-router.chat.providers.deepseek.models.chat.model-name=deepseek-chat",
+                        "loongmain.model-router.chat.providers.openai.protocol=openai",
+                        "loongmain.model-router.chat.providers.openai.api-key=test-key",
+                        "loongmain.model-router.chat.providers.openai.base-url=https://api.openai.test/v1",
+                        "loongmain.model-router.chat.providers.openai.models.smart.model-name=gpt-4o")
                 .run(context -> {
                     assertNull(context.getStartupFailure());
                     ChatModelRouter router = context.getBean(ChatModelRouter.class);
@@ -154,8 +154,8 @@ class ChatModelRouterIntegrationTest {
     void failsFastWhenDefaultProviderDoesNotExist() {
         contextRunner
                 .withPropertyValues(
-                        "model-router.chat.default-provider=missing",
-                        "model-router.chat.providers.relay.protocol=recording")
+                        "loongmain.model-router.chat.default-provider=missing",
+                        "loongmain.model-router.chat.providers.relay.protocol=recording")
                 .run(context -> assertNotNull(context.getStartupFailure()));
     }
 
@@ -163,8 +163,8 @@ class ChatModelRouterIntegrationTest {
     void rejectsUnknownConfigurationProperty() {
         contextRunner
                 .withPropertyValues(
-                        "model-router.chat.providers.relay.protocol=recording",
-                        "model-router.chat.providers.relay.unknown-option=value")
+                        "loongmain.model-router.chat.providers.relay.protocol=recording",
+                        "loongmain.model-router.chat.providers.relay.unknown-option=value")
                 .run(context -> assertNotNull(context.getStartupFailure()));
     }
 
@@ -172,13 +172,13 @@ class ChatModelRouterIntegrationTest {
     void reportsComponentBindingErrorsWhenModelIsFirstUsed() {
         contextRunner
                 .withPropertyValues(
-                        "model-router.chat.default-provider=relay",
-                        "model-router.chat.providers.relay.protocol=recording",
-                        "model-router.chat.providers.relay.api-key=relay-key",
-                        "model-router.chat.providers.relay.components[0].type="
+                        "loongmain.model-router.chat.default-provider=relay",
+                        "loongmain.model-router.chat.providers.relay.protocol=recording",
+                        "loongmain.model-router.chat.providers.relay.api-key=relay-key",
+                        "loongmain.model-router.chat.providers.relay.components[0].type="
                                 + "io.agentscope.core.model.GenerateOptions",
-                        "model-router.chat.providers.relay.components[0].properties.noSuchProperty=1",
-                        "model-router.chat.providers.relay.models.chat.model-name=relay-chat")
+                        "loongmain.model-router.chat.providers.relay.components[0].properties.noSuchProperty=1",
+                        "loongmain.model-router.chat.providers.relay.models.chat.model-name=relay-chat")
                 .run(context -> {
                     assertNull(context.getStartupFailure());
                     ChatModelRouter router = context.getBean(ChatModelRouter.class);
@@ -193,10 +193,10 @@ class ChatModelRouterIntegrationTest {
     void configurationPropertiesExposeMultipleProviders() {
         contextRunner
                 .withPropertyValues(
-                        "model-router.chat.providers.relay.protocol=openai",
-                        "model-router.chat.providers.relay.api-key=relay-key",
-                        "model-router.chat.providers.relay.models.smart.model-name=openai/gpt-4o",
-                        "model-router.chat.providers.relay.models.smart.endpoint-path=/chat/completions")
+                        "loongmain.model-router.chat.providers.relay.protocol=openai",
+                        "loongmain.model-router.chat.providers.relay.api-key=relay-key",
+                        "loongmain.model-router.chat.providers.relay.models.smart.model-name=openai/gpt-4o",
+                        "loongmain.model-router.chat.providers.relay.models.smart.endpoint-path=/chat/completions")
                 .run(context -> {
                     assertNull(context.getStartupFailure());
                     ChatModelRouterProperties properties =

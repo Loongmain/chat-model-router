@@ -1,10 +1,10 @@
 # chat-model-router
 
 基于 **Spring Boot 4.2.0** 与 **AgentScope Java 2.0.5** 的 Chat 模型 Starter。
-通过 `model-router.chat.*` 配置多个厂商、多个模型，业务代码只依赖
+通过 `loongmain.model-router.chat.*` 配置多个厂商、多个模型，业务代码只依赖
 `ChatModelRouter`，按「厂商 key + 模型别名」获取 AgentScope `Model`。
 
-本项目的版本由父项目 `model-router-starter` 管理：
+本项目的版本由父项目 `agent-starter-parent` 管理：
 Spring Boot 4.2.0、AgentScope 2.0.5，以及 `chat-model-router` 自身的发版版本。
 父项目和本项目是两个独立项目，父项目不是本项目的聚合工程。
 Java 包名为 `io.github.loongmain.modelrouter.chat`。
@@ -31,7 +31,7 @@ Java 包名为 `io.github.loongmain.modelrouter.chat`。
     <dependencies>
         <dependency>
             <groupId>io.github.loongmain</groupId>
-            <artifactId>model-router-starter</artifactId>
+            <artifactId>agent-starter-parent</artifactId>
             <version>0.1.0-SNAPSHOT</version>
             <type>pom</type>
             <scope>import</scope>
@@ -66,37 +66,38 @@ Starter 自带以下 AgentScope Provider 扩展：
 ## 配置结构
 
 ```yaml
-model-router:
-  chat:
-    default-provider: deepseek
-    providers:
-      deepseek:
-        protocol: deepseek
-        base-url: https://api.deepseek.com
-        api-key: ${DEEPSEEK_API_KEY}
-        endpoint-path: /chat/completions
-        stream: true
-        enable-thinking: true
-        options:
-          contextWindowSize: 65536
-        components:
-          - type: io.agentscope.core.model.GenerateOptions
-            properties:
-              temperature: 0.7
-        default-model: chat
-        models:
-          chat:
-            model-name: deepseek-chat
-            endpoint-path: /chat/completions
-            stream: true
-            enable-thinking: false
-            options:
-              contextWindowSize: 131072
-            components:
-              - type: io.agentscope.core.model.GenerateOptions
-                properties:
-                  temperature: 0.3
-                  maxTokens: 8192
+loongmain:
+  model-router:
+    chat:
+      default-provider: deepseek
+      providers:
+        deepseek:
+          protocol: deepseek
+          base-url: https://api.deepseek.com
+          api-key: ${DEEPSEEK_API_KEY}
+          endpoint-path: /chat/completions
+          stream: true
+          enable-thinking: true
+          options:
+            contextWindowSize: 65536
+          components:
+            - type: io.agentscope.core.model.GenerateOptions
+              properties:
+                temperature: 0.7
+          default-model: chat
+          models:
+            chat:
+              model-name: deepseek-chat
+              endpoint-path: /chat/completions
+              stream: true
+              enable-thinking: false
+              options:
+                contextWindowSize: 131072
+              components:
+                - type: io.agentscope.core.model.GenerateOptions
+                  properties:
+                    temperature: 0.3
+                    maxTokens: 8192
 ```
 
 ### 厂商级字段
@@ -249,7 +250,7 @@ router.defaultModelKeyOf("deepseek");
 
 ```bash
 # 1. 先安装父 POM 到本地仓库
-mvn -f ../model-router-starter/pom.xml clean install -Dgpg.skip=true
+mvn -f ../agent-starter-parent/pom.xml clean install -Dgpg.skip=true
 
 # 2. 构建并测试当前 Starter
 mvn -f pom.xml clean verify -Dgpg.skip=true
@@ -267,7 +268,7 @@ mvn -f pom.xml clean verify -Dgpg.skip=true
 - `maven-gpg-plugin` 在 `verify` 阶段签名；
 - `central-publishing-maven-plugin` 自动发布并等待发布完成。
 
-前提是父项目 `model-router-starter` 的对应版本已经发布到 Maven Central 或 Central snapshot。发布顺序：
+前提是父项目 `agent-starter-parent` 的对应版本已经发布到 Maven Central 或 Central snapshot。发布顺序：
 
 1. 在 IDEA 打开父项目，Maven 工具窗口执行 `clean` → `deploy`，等待完成；
 2. 在 IDEA 打开本项目，Maven 工具窗口执行 `clean` → `deploy`。
@@ -275,7 +276,7 @@ mvn -f pom.xml clean verify -Dgpg.skip=true
 也可以使用命令行：
 
 ```bash
-mvn -f ../model-router-starter/pom.xml clean deploy
+mvn -f ../agent-starter-parent/pom.xml clean deploy
 mvn -f pom.xml clean deploy
 ```
 
